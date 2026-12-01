@@ -1187,5 +1187,12 @@ class DatabaseSeeder extends Seeder
                 ],
             );
         }
+
+        $this->call([
+            SiteSettingSeeder::class,
+            ScholarshipSeeder::class,
+            DocumentRequirementSeeder::class,
+            ExplorerFieldsSeeder::class,
+        ]);
     }
 }
