@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+backend/vendor/
+
+# Build output
+dist/
+backend/public/build/
+
+# Environment / secrets (never commit real keys)
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Logs and caches
+*.log
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/framework/testing/*
+backend/.phpunit.cache
+.phpunit.result.cache
+
+# Uploaded user content / storage symlink
+backend/public/storage
+backend/storage/app/public/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

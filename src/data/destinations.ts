@@ -1,0 +1,348 @@
+import type { Destination } from "@/types";
+import { img } from "./images";
+
+/**
+ * Mock destination content. All educational and visa-related statements are intentionally general
+ * and editable. Always confirm current requirements with official sources before publishing.
+ */
+export const DESTINATIONS: Destination[] = [
+  {
+    slug: "australia",
+    name: "Australia",
+    code: "au",
+    region: "Oceania",
+    tagline: "Research-led universities in vibrant, multicultural cities.",
+    summary: "Modern campuses, a diverse student community and a relaxed coastal lifestyle.",
+    image: img(36983174, 1200, 1000),
+    heroImage: img(33378301, 2000, 1000),
+    imageAlt: "Sydney Opera House and harbour, Australia",
+    fields: ["Business & Management", "Information Technology", "Health Sciences", "Hospitality & Tourism", "Engineering"],
+    intro: [
+      "Australia is home to a wide network of universities and vocational institutions known for practical, industry-connected learning. Students can choose from city campuses in Sydney, Melbourne and Brisbane or quieter regional options.",
+      "Our counsellors help you compare institutions, understand course structures and plan an application timeline that suits your academic background and budget.",
+    ],
+    why: [
+      { title: "Industry-connected learning", text: "Many programs include practical components, projects or work-integrated learning." },
+      { title: "Diverse student community", text: "Study alongside students from across the world in welcoming, multicultural cities." },
+      { title: "Wide range of pathways", text: "Foundation, diploma, undergraduate and postgraduate pathways are available at many institutions." },
+      { title: "Quality of life", text: "Cities offering green spaces, public transport and a strong student-support culture." },
+    ],
+    admission: [
+      "Completed academic transcripts and certificates, with certified copies where requested.",
+      "Evidence of English proficiency such as IELTS, PTE or equivalent, depending on the institution.",
+      "A statement of purpose and, for some courses, a CV or portfolio.",
+      "Proof of financial capacity as per the current requirements of the relevant authorities.",
+    ],
+    studentLife: {
+      text: "Campus life blends academics with clubs, sports and community events. Students often balance study with part-time activities, subject to the conditions that apply to their visa.",
+      points: ["Student clubs and societies", "Beaches, parks and outdoor culture", "Support services for international students"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Early and mid-year (confirm per institution)" },
+      { label: "Study levels", value: "Diploma to PhD" },
+      { label: "Language", value: "English" },
+    ],
+    faqs: [
+      { q: "Which intakes are available in Australia?", a: "Most universities offer intakes in the first half and middle of the year, and some offer additional intakes. Dates differ by institution and course, so we confirm them during counselling." },
+      { q: "Can I work while studying?", a: "Work conditions depend on your visa and are set by the Australian authorities. We will point you to the official guidance so you can plan accordingly." },
+      { q: "How early should I start preparing?", a: "We recommend starting at least six to nine months before your intended intake to allow time for tests, documents and applications." },
+    ],
+  },
+  {
+    slug: "uk",
+    name: "United Kingdom",
+    code: "gb",
+    region: "Europe",
+    tagline: "Centuries of academic tradition with a modern global outlook.",
+    summary: "Historic universities, focused degrees and a gateway to Europe.",
+    image: img(39473887, 1200, 1000),
+    heroImage: img(16771428, 2000, 1000, "png"),
+    imageAlt: "Big Ben and the Houses of Parliament, London",
+    fields: ["Business & Management", "Social Sciences", "Arts & Design", "Engineering", "Science"],
+    intro: [
+      "The United Kingdom offers a long academic heritage across Oxford, Cambridge, London, Manchester, Edinburgh and many more cities. Many undergraduate degrees are structured to be completed in a focused timeframe.",
+      "We help you shortlist universities, understand entry requirements and prepare a strong personal statement for the UK application process.",
+    ],
+    why: [
+      { title: "Academic heritage", text: "Globally recognised institutions with strong teaching and research traditions." },
+      { title: "Focused programs", text: "Many courses are designed with a concentrated structure and clear learning outcomes." },
+      { title: "Cultural variety", text: "Historic towns and modern cities offer very different student experiences." },
+      { title: "Travel opportunities", text: "Easy access to European destinations during breaks." },
+    ],
+    admission: [
+      "Academic transcripts and, for some courses, predicted or final grades.",
+      "English-language evidence such as IELTS or equivalent accepted by the university.",
+      "A personal statement and references, depending on the course.",
+      "Financial documentation as outlined by the relevant visa authority.",
+    ],
+    studentLife: {
+      text: "From collegiate traditions to bustling city campuses, student life in the UK is social, cultural and connected. Students' unions run hundreds of societies and activities.",
+      points: ["Students' unions and societies", "Museums, theatre and music", "Efficient national rail and bus networks"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Autumn main intake, selected others" },
+      { label: "Study levels", value: "Foundation to PhD" },
+      { label: "Language", value: "English" },
+    ],
+    faqs: [
+      { q: "Is the application process centralised?", a: "Undergraduate applications are commonly handled through a central service, while postgraduate applications are often made directly to universities. We guide you through the right route." },
+      { q: "Do I need a foundation program?", a: "It depends on your previous qualifications and the course you choose. We review your profile and suggest suitable pathways." },
+      { q: "When should I apply?", a: "Deadlines vary. We suggest preparing your documents well ahead of time so you can apply early." },
+    ],
+  },
+  {
+    slug: "usa",
+    name: "United States",
+    code: "us",
+    region: "North America",
+    tagline: "Flexible degrees across some of the world's most diverse campuses.",
+    summary: "Broad curricula, research opportunities and vibrant campus communities.",
+    image: img(37444531, 1200, 1000),
+    heroImage: img(37444539, 2000, 1000),
+    imageAlt: "Historic brick university building in autumn, United States",
+    fields: ["Information Technology", "Engineering", "Business & Management", "Science", "Health Sciences"],
+    intro: [
+      "The United States offers thousands of institutions, from large public research universities to small liberal-arts colleges. Many degrees allow you to explore subjects before choosing a major.",
+      "We help you compare institution types, understand standardised-test requirements where applicable and build a balanced application list.",
+    ],
+    why: [
+      { title: "Flexible curriculum", text: "Many undergraduate programs let you explore before specialising." },
+      { title: "Research opportunities", text: "Strong laboratories, internships and project-based learning at many institutions." },
+      { title: "Campus communities", text: "Residential campuses with sports, arts and student organisations." },
+      { title: "Choice of institutions", text: "Public, private, large and small institutions across many states." },
+    ],
+    admission: [
+      "Academic transcripts and, for some institutions, standardised test scores.",
+      "English proficiency evidence such as TOEFL, IELTS or Duolingo, as accepted.",
+      "Essays, recommendation letters and a record of activities.",
+      "Financial documentation as required by the institution and visa authorities.",
+    ],
+    studentLife: {
+      text: "Many students live on or near campus and take part in clubs, athletics and community service. College towns often form close-knit communities.",
+      points: ["Residential campus life", "Collegiate sports and events", "Career centres and internship programs"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Fall main intake, selected spring" },
+      { label: "Study levels", value: "Associate to PhD" },
+      { label: "Language", value: "English" },
+    ],
+    faqs: [
+      { q: "Are standardised tests mandatory?", a: "Policies differ by university and change over time. We check the current policy for each institution on your shortlist." },
+      { q: "How are applications evaluated?", a: "Many universities use a holistic review of grades, essays, activities and recommendations. We help you present a coherent profile." },
+      { q: "How do I compare so many universities?", a: "We narrow options by subject, budget, location and campus culture so your list stays focused." },
+    ],
+  },
+  {
+    slug: "canada",
+    name: "Canada",
+    code: "ca",
+    region: "North America",
+    tagline: "Welcoming campuses, safe cities and respected qualifications.",
+    summary: "Quality education in some of the world's most liveable cities.",
+    image: img(25696388, 1200, 1000),
+    heroImage: img(13420120, 2000, 1000),
+    imageAlt: "Toronto skyline with the CN Tower, Canada",
+    fields: ["Information Technology", "Engineering", "Business & Management", "Health Sciences", "Science"],
+    intro: [
+      "Canada's universities and colleges are known for quality teaching, co-operative education options and diverse communities. Cities such as Toronto, Vancouver and Montréal each offer a different student experience.",
+      "Our counsellors help you understand the difference between universities and colleges, plan your finances and prepare strong applications.",
+    ],
+    why: [
+      { title: "Co-operative education", text: "Many programs integrate paid work terms with academic study." },
+      { title: "Liveable cities", text: "Consistently popular for safety, public services and multicultural communities." },
+      { title: "Universities and colleges", text: "A broad choice of degree, diploma and certificate programs." },
+      { title: "Natural landscapes", text: "Mountains, lakes and national parks within reach of most campuses." },
+    ],
+    admission: [
+      "Academic transcripts with the required grades for your chosen program.",
+      "English or French proficiency evidence as accepted by the institution.",
+      "Statement of purpose and, for some programs, references or a portfolio.",
+      "Financial documentation as outlined by the relevant authorities.",
+    ],
+    studentLife: {
+      text: "Campuses are active year-round, with winter sports, cultural festivals and student-led initiatives. Large cities offer a wide range of food, arts and community groups.",
+      points: ["Multicultural communities", "Winter and outdoor activities", "Student services and career support"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Fall, winter and selected summer" },
+      { label: "Study levels", value: "Certificate to PhD" },
+      { label: "Languages", value: "English and French" },
+    ],
+    faqs: [
+      { q: "What is the difference between a university and a college?", a: "Universities mainly offer degree programs with a research focus, while colleges often provide diplomas and applied programs. Some colleges also award degrees." },
+      { q: "Are co-op programs available?", a: "Many institutions offer co-operative education streams. Availability varies by course and may have additional requirements." },
+      { q: "How should I plan my finances?", a: "We provide a planning worksheet covering tuition, living costs and documentation, always referencing official guidance." },
+    ],
+  },
+  {
+    slug: "new-zealand",
+    name: "New Zealand",
+    code: "nz",
+    region: "Oceania",
+    tagline: "Small classes, supportive communities and breathtaking landscapes.",
+    summary: "Welcoming universities set within remarkable natural scenery.",
+    image: img(11570873, 1200, 1000),
+    heroImage: img(40522883, 2000, 1000),
+    imageAlt: "Queenstown and Lake Wakatipu, New Zealand",
+    fields: ["Hospitality & Tourism", "Science", "Business & Management", "Information Technology", "Health Sciences"],
+    intro: [
+      "New Zealand combines a supportive education system with an outdoor lifestyle. Institutions are generally smaller, which often means closer interaction with lecturers and classmates.",
+      "We help you explore universities, polytechnics and pathway options in cities such as Auckland, Wellington and Christchurch.",
+    ],
+    why: [
+      { title: "Supportive environment", text: "Smaller class sizes and a strong pastoral-care culture." },
+      { title: "Outdoor lifestyle", text: "Hiking, beaches and mountains close to most cities." },
+      { title: "Practical pathways", text: "Universities and institutes of technology with applied programs." },
+      { title: "English-speaking", text: "An English-language environment with a friendly, informal culture." },
+    ],
+    admission: [
+      "Academic transcripts and certificates.",
+      "English-language evidence such as IELTS or PTE as accepted by the institution.",
+      "Statement of purpose and supporting documents for your chosen program.",
+      "Financial documentation as required by the relevant authorities.",
+    ],
+    studentLife: {
+      text: "Student life is relaxed and community-focused. Many students enjoy weekend trips, sports and cultural events alongside their studies.",
+      points: ["Close-knit campuses", "Nature and adventure activities", "International student support offices"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Early and mid-year (confirm per institution)" },
+      { label: "Study levels", value: "Certificate to PhD" },
+      { label: "Language", value: "English" },
+    ],
+    faqs: [
+      { q: "Is New Zealand suitable for first-time international students?", a: "Many students value its supportive environment. We discuss your goals and comfort level to help you decide." },
+      { q: "Which subjects are popular?", a: "Popular areas include tourism, agriculture-related sciences, business and IT, though options are broad." },
+      { q: "How do I choose between cities?", a: "We compare living costs, climate, campus culture and program availability for each city." },
+    ],
+  },
+  {
+    slug: "japan",
+    name: "Japan",
+    code: "jp",
+    region: "Asia",
+    tagline: "Where deep tradition meets technology and innovation.",
+    summary: "Respected universities, advanced technology and a rich culture.",
+    image: img(20704787, 1000, 1400),
+    heroImage: img(31298879, 2000, 1000),
+    imageAlt: "Tokyo skyline, Japan",
+    fields: ["Engineering", "Information Technology", "Arts & Design", "Social Sciences", "Science"],
+    intro: [
+      "Japan offers a distinctive study experience with strong programs in engineering, technology, design and language studies. Some universities provide degree programs taught in English.",
+      "We guide you through language-school routes, English-taught programs and scholarship options that may be available to international students.",
+    ],
+    why: [
+      { title: "Technology and innovation", text: "Leading research environments in robotics, engineering and sciences." },
+      { title: "Language and culture", text: "Learn Japanese while experiencing a unique cultural environment." },
+      { title: "Safe, efficient cities", text: "Reliable public transport and well-organised campuses." },
+      { title: "Scholarship pathways", text: "Government and institutional scholarships may be available; eligibility varies." },
+    ],
+    admission: [
+      "Academic transcripts and certificates, with translations where required.",
+      "Japanese or English proficiency evidence depending on the language of instruction.",
+      "Entrance examinations or interviews for selected programs.",
+      "Financial documentation as outlined by the relevant authorities.",
+    ],
+    studentLife: {
+      text: "Students enjoy a balance of focused study, club activities and cultural exploration. Seasonal festivals and local cuisine make daily life memorable.",
+      points: ["Campus clubs and circles", "Seasonal festivals and cuisine", "Highly developed public transport"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Spring and autumn" },
+      { label: "Study levels", value: "Language course to PhD" },
+      { label: "Languages", value: "Japanese and English-taught options" },
+    ],
+    faqs: [
+      { q: "Do I need to speak Japanese?", a: "Not for English-taught programs, though basic Japanese greatly improves daily life. We also advise on language-school routes." },
+      { q: "Are scholarships available?", a: "Several scholarships exist, but eligibility and deadlines change. We review current options with you." },
+      { q: "When is the main intake?", a: "Many programs begin in spring, with some starting in autumn. We confirm dates for each program." },
+    ],
+  },
+  {
+    slug: "south-korea",
+    name: "South Korea",
+    code: "kr",
+    region: "Asia",
+    tagline: "Dynamic cities, leading technology and a global cultural presence.",
+    summary: "Innovative universities in one of Asia's most connected countries.",
+    image: img(33019223, 1000, 1400),
+    heroImage: img(19751382, 2000, 1000),
+    imageAlt: "Gyeongbokgung Palace, Seoul, South Korea",
+    fields: ["Engineering", "Information Technology", "Business & Management", "Arts & Design", "Social Sciences"],
+    intro: [
+      "South Korea combines advanced technology with a vibrant cultural scene. Universities in Seoul, Busan and other cities offer both Korean-taught and English-taught programs.",
+      "We help you evaluate language requirements, compare institutions and understand scholarship options offered by universities and agencies.",
+    ],
+    why: [
+      { title: "Technology leadership", text: "Strong programs in electronics, IT and engineering." },
+      { title: "Cultural influence", text: "Experience Korean language, media, design and cuisine first-hand." },
+      { title: "Connected cities", text: "Modern infrastructure and reliable transport." },
+      { title: "Scholarship options", text: "Institutional and government scholarships may be available; criteria vary." },
+    ],
+    admission: [
+      "Academic transcripts and certificates.",
+      "Korean (e.g., TOPIK) or English proficiency evidence depending on the program.",
+      "Study plan, recommendation letters or portfolio for selected programs.",
+      "Financial documentation as outlined by the relevant authorities.",
+    ],
+    studentLife: {
+      text: "Campus life is lively, with student clubs, festivals and a strong café and study culture. Seoul offers a wide range of cultural experiences.",
+      points: ["Active student clubs", "Café and study culture", "Efficient metro and rail"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Spring and fall" },
+      { label: "Study levels", value: "Language course to PhD" },
+      { label: "Languages", value: "Korean and English-taught options" },
+    ],
+    faqs: [
+      { q: "Is Korean language required?", a: "Many programs require Korean, but English-taught options exist at several universities. We help you pick the right track." },
+      { q: "Can I study Korean first?", a: "Many universities run language institutes. We discuss whether this pathway suits your goals." },
+      { q: "Are scholarships available?", a: "Yes, various scholarships exist. Conditions change each year, so we check current details." },
+    ],
+  },
+  {
+    slug: "germany",
+    name: "Germany",
+    code: "de",
+    region: "Europe",
+    tagline: "Renowned engineering and research in the heart of Europe.",
+    summary: "Strong technical universities and a practice-oriented education culture.",
+    image: img(33719137, 1000, 1400),
+    heroImage: img(19429284, 2000, 1000),
+    imageAlt: "Heidelberg Old Bridge and castle, Germany",
+    fields: ["Engineering", "Science", "Information Technology", "Business & Management", "Social Sciences"],
+    intro: [
+      "Germany is known for strong engineering, natural sciences and applied research. Many universities offer English-taught master's programs alongside German-taught degrees.",
+      "We help you understand admission routes, blocked-account style financial planning, language requirements and the documentation needed for your chosen program.",
+    ],
+    why: [
+      { title: "Engineering excellence", text: "Respected technical universities and universities of applied sciences." },
+      { title: "Practical orientation", text: "Strong links between universities, research institutes and industry." },
+      { title: "Central location", text: "Travel easily across Europe." },
+      { title: "English-taught options", text: "A growing number of programs, especially at master's level." },
+    ],
+    admission: [
+      "Academic transcripts and degree certificates, often with certified translations.",
+      "German or English language proficiency, depending on the program.",
+      "Motivation letter, CV and sometimes uni-assist or direct applications.",
+      "Financial proof as outlined by the relevant authorities.",
+    ],
+    studentLife: {
+      text: "German university towns are lively and student-friendly. Semester tickets often include local transport, and many cities offer affordable cultural activities.",
+      points: ["Historic university towns", "Student housing and semester tickets", "Cultural and sporting events"],
+    },
+    quickFacts: [
+      { label: "Typical intakes", value: "Winter and summer semesters" },
+      { label: "Study levels", value: "Bachelor's to PhD" },
+      { label: "Languages", value: "German and English-taught options" },
+    ],
+    faqs: [
+      { q: "Do I need to speak German?", a: "Not for English-taught programs, but learning German helps with daily life. We guide you on language preparation." },
+      { q: "How do applications work?", a: "Some universities use a central assessment service while others accept direct applications. We check each university's route." },
+      { q: "How should I plan finances?", a: "We help you plan for living costs and documentation, referring to official guidance for current requirements." },
+    ],
+  },
+];
+
+export const getDestination = (slug: string) => DESTINATIONS.find((d) => d.slug === slug);
+export const REGIONS = ["All destinations", "Asia", "Europe", "North America", "Oceania"] as const;

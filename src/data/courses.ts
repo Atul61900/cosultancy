@@ -1,0 +1,83 @@
+import type { Course, Subject } from "@/types";
+
+export const SUBJECTS: Subject[] = [
+  "Business & Management",
+  "Information Technology",
+  "Engineering",
+  "Health Sciences",
+  "Hospitality & Tourism",
+  "Social Sciences",
+  "Arts & Design",
+  "Science",
+];
+
+export const LEVELS = ["Foundation", "Diploma", "Bachelor's", "Master's", "PhD"] as const;
+
+const c = (
+  slug: string,
+  title: string,
+  subject: Subject,
+  level: Course["level"],
+  destinations: string[],
+  summary: string,
+  duration: string,
+  careers: string[],
+  modules: string[],
+): Course => ({ slug, title, subject, level, destinations, summary, duration, careers, modules });
+
+// Sample course catalogue. Durations are typical examples only and vary by institution.
+export const COURSES: Course[] = [
+  c("bachelor-business-administration", "Bachelor of Business Administration", "Business & Management", "Bachelor's", ["australia", "canada", "uk", "usa"],
+    "Build a foundation in management, marketing, finance and organisational behaviour.", "3–4 years (typical)",
+    ["Business analyst", "Marketing executive", "Operations coordinator"], ["Principles of Management", "Marketing Fundamentals", "Financial Accounting", "Business Analytics"]),
+  c("master-business-administration", "Master of Business Administration (MBA)", "Business & Management", "Master's", ["uk", "usa", "canada", "germany"],
+    "Develop strategic leadership and decision-making skills for senior management roles.", "1–2 years (typical)",
+    ["Project manager", "Consultant", "Business development lead"], ["Strategic Management", "Leadership", "Corporate Finance", "Global Markets"]),
+  c("bachelor-computer-science", "Bachelor of Computer Science", "Information Technology", "Bachelor's", ["australia", "canada", "usa", "uk", "germany"],
+    "Learn programming, algorithms, systems and software engineering with practical projects.", "3–4 years (typical)",
+    ["Software developer", "Systems analyst", "Data engineer"], ["Programming Foundations", "Data Structures", "Databases", "Software Engineering"]),
+  c("master-data-science", "Master of Data Science", "Information Technology", "Master's", ["australia", "canada", "uk", "germany", "usa"],
+    "Apply statistics, machine learning and data engineering to real-world problems.", "1–2 years (typical)",
+    ["Data scientist", "Machine-learning engineer", "BI developer"], ["Statistical Learning", "Machine Learning", "Data Engineering", "Capstone Project"]),
+  c("diploma-information-technology", "Diploma of Information Technology", "Information Technology", "Diploma", ["australia", "new-zealand", "canada"],
+    "A practical pathway into networks, web development and IT support.", "1–2 years (typical)",
+    ["IT support officer", "Web developer", "Network technician"], ["Networking Basics", "Web Development", "Cyber Security Fundamentals"]),
+  c("bachelor-civil-engineering", "Bachelor of Civil Engineering", "Engineering", "Bachelor's", ["australia", "canada", "uk", "germany", "japan"],
+    "Design and manage infrastructure projects including structures, transport and water systems.", "3–4 years (typical)",
+    ["Civil engineer", "Site engineer", "Structural designer"], ["Structural Analysis", "Geotechnics", "Hydraulics", "Construction Management"]),
+  c("master-mechanical-engineering", "Master of Mechanical Engineering", "Engineering", "Master's", ["germany", "japan", "south-korea", "usa"],
+    "Advance your knowledge in design, thermodynamics, robotics and manufacturing.", "1.5–2 years (typical)",
+    ["Mechanical engineer", "R&D engineer", "Robotics specialist"], ["Advanced Mechanics", "Robotics", "Thermal Systems", "Thesis"]),
+  c("bachelor-nursing", "Bachelor of Nursing", "Health Sciences", "Bachelor's", ["australia", "new-zealand", "canada", "uk"],
+    "Combine clinical placements and theory to prepare for a career in healthcare.", "3–4 years (typical)",
+    ["Registered nurse", "Community health worker", "Clinical coordinator"], ["Anatomy and Physiology", "Clinical Practice", "Mental Health Nursing", "Professional Ethics"]),
+  c("master-public-health", "Master of Public Health", "Health Sciences", "Master's", ["uk", "usa", "australia", "canada"],
+    "Study epidemiology, health policy and community health programs.", "1–2 years (typical)",
+    ["Public health officer", "Health program manager", "Policy analyst"], ["Epidemiology", "Biostatistics", "Health Policy", "Global Health"]),
+  c("bachelor-hospitality-management", "Bachelor of Hospitality Management", "Hospitality & Tourism", "Bachelor's", ["australia", "new-zealand", "uk", "canada"],
+    "Gain management skills for hotels, events, tourism and food-service businesses.", "3 years (typical)",
+    ["Hotel manager", "Events coordinator", "Tourism planner"], ["Hospitality Operations", "Event Management", "Revenue Management", "Customer Experience"]),
+  c("diploma-tourism-management", "Diploma of Tourism Management", "Hospitality & Tourism", "Diploma", ["new-zealand", "australia", "canada"],
+    "A practical introduction to tourism planning, guiding and destination management.", "1–2 years (typical)",
+    ["Tour coordinator", "Travel consultant", "Destination officer"], ["Tourism Industry", "Sustainable Tourism", "Customer Service"]),
+  c("bachelor-international-relations", "Bachelor of International Relations", "Social Sciences", "Bachelor's", ["uk", "usa", "japan", "south-korea", "germany"],
+    "Explore global politics, diplomacy and international development.", "3–4 years (typical)",
+    ["Policy researcher", "Program officer", "Diplomatic assistant"], ["Global Politics", "International Law", "Development Studies", "Research Methods"]),
+  c("master-psychology", "Master of Psychology", "Social Sciences", "Master's", ["uk", "canada", "australia", "germany"],
+    "Develop research and applied skills in human behaviour and mental health.", "1–2 years (typical)",
+    ["Research assistant", "Counselling associate", "HR specialist"], ["Cognitive Psychology", "Research Methods", "Clinical Foundations"]),
+  c("bachelor-graphic-design", "Bachelor of Design (Visual Communication)", "Arts & Design", "Bachelor's", ["uk", "japan", "south-korea", "australia"],
+    "Build a portfolio in branding, typography, motion and digital design.", "3–4 years (typical)",
+    ["Graphic designer", "UI designer", "Art director"], ["Typography", "Brand Identity", "Digital Media", "Portfolio Studio"]),
+  c("bachelor-environmental-science", "Bachelor of Environmental Science", "Science", "Bachelor's", ["new-zealand", "australia", "canada", "germany"],
+    "Study ecosystems, climate and sustainability through fieldwork and laboratory learning.", "3–4 years (typical)",
+    ["Environmental consultant", "Conservation officer", "Sustainability analyst"], ["Ecology", "Climate Systems", "GIS and Mapping", "Field Methods"]),
+  c("phd-research-pathway", "PhD Research Pathway (Multiple Disciplines)", "Science", "PhD", ["germany", "uk", "usa", "japan", "south-korea"],
+    "A guided pathway to identify supervisors, funding options and research proposals.", "3–4+ years (typical)",
+    ["Researcher", "Academic", "R&D scientist"], ["Research Proposal", "Supervisor Matching", "Thesis"]),
+  c("foundation-university-pathway", "Foundation / University Pathway Program", "Business & Management", "Foundation", ["australia", "uk", "new-zealand", "canada"],
+    "Bridge your current qualifications to a university degree with academic and English preparation.", "6–12 months (typical)",
+    ["Pathway to undergraduate study"], ["Academic English", "Study Skills", "Subject Foundations"]),
+];
+
+export const getCourse = (slug: string) => COURSES.find((x) => x.slug === slug);
