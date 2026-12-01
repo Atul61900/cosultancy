@@ -46,6 +46,18 @@ export default defineConfig(({ mode }) => {
           target: backendUrl,
           changeOrigin: false,
         },
+        // Laravel public assets used by the admin panel (logo, favicon) and
+        // uploaded files. Without these the Blade pages request /images/... and
+        // /storage/... from the Vite origin, which answers with the SPA shell
+        // instead of an image.
+        "/images": {
+          target: backendUrl,
+          changeOrigin: false,
+        },
+        "/storage": {
+          target: backendUrl,
+          changeOrigin: false,
+        },
       },
     },
   };

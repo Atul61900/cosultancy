@@ -11,7 +11,7 @@
         .login-card { width: min(420px, calc(100% - 32px)); padding: 34px; border-radius: 18px; background: #fff; box-shadow: 0 22px 60px #0006; }
         .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
         .brand-mark { display: block; flex: 0 0 40px; width: 40px; height: 40px; transition: transform .3s; }
-        .brand-mark-img { display: block; width: auto; height: 40px; max-width: 180px; object-fit: contain; transition: transform .3s; }
+        .brand-mark-img { display: block; width: auto; height: 44px; max-width: 190px; object-fit: contain; transition: transform .3s; }
         .brand:hover .brand-mark-img { transform: translateY(-1px); }
         .brand-copy { display: flex; flex-direction: column; line-height: 1; }
         .brand-name { color: #10243a; font-size: 19px; font-weight: 800; letter-spacing: .22em; }

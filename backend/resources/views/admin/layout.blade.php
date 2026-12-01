@@ -13,7 +13,8 @@
         .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #0b1b33; color: #fff; padding: 26px 16px; }
         .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 22px; margin-bottom: 18px; border-bottom: 1px solid #ffffff1f; }
         .brand-mark { display: block; flex: 0 0 40px; width: 40px; height: 40px; transition: transform .3s; }
-        .brand-mark-img { display: block; width: auto; height: 38px; max-width: 170px; object-fit: contain; transition: transform .3s; }
+        .brand-mark-img { display: block; width: auto; height: 46px; max-width: 196px; object-fit: contain; transition: transform .3s; }
+        .brand-mark-img--chip { padding: 5px 9px; border-radius: 9px; background: #fff; box-shadow: 0 2px 8px #00000055; }
         .brand:hover .brand-mark-img { transform: translateY(-1px); }
         .brand-copy { display: flex; flex-direction: column; line-height: 1; }
         .brand-name { color: #fff; font-size: 19px; font-weight: 800; letter-spacing: .22em; }
