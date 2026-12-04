@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\Web\DashboardController;
 use App\Http\Controllers\Admin\Web\DocumentController;
 use App\Http\Controllers\Admin\Web\EnquiryController;
 use App\Http\Controllers\Admin\Web\SiteSettingController;
+use App\Http\Controllers\Admin\Web\TestPrepController;
 use App\Http\Requests\AdminInputProcessor;
 use Illuminate\Support\Facades\Route;
 
@@ -66,6 +67,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('site-settings/edit', [SiteSettingController::class, 'edit'])->name('site-settings.edit');
         Route::put('site-settings', [SiteSettingController::class, 'update'])->name('site-settings.update');
+
+        Route::get('test-preparation', [TestPrepController::class, 'edit'])->name('test-preparation.edit');
+        Route::put('test-preparation', [TestPrepController::class, 'update'])->name('test-preparation.update');
 
         Route::get('{resource}', [ContentController::class, 'index'])
             ->whereIn('resource', AdminInputProcessor::resources())

@@ -35,4 +35,5 @@ export const IMG = {
   svcScholarship: img(8093039, 1200, 1000),
   svcDeparture: img(1201995, 1200, 1000),
   svcTest: img(8199178, 1200, 800),
+  testPrepHero: img(8199178, 2000, 900),
 };

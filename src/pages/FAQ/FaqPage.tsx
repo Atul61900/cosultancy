@@ -34,7 +34,7 @@ export default function FaqPage() {
 
       <section className="section-y bg-ivory">
         <div className="container-x grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
-          <nav aria-label="FAQ categories" className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="FAQ categories" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <ul className="hide-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
               {["All", ...categories].map((c) => (
                 <li key={c} className="shrink-0">
@@ -50,7 +50,7 @@ export default function FaqPage() {
             </ul>
           </nav>
 
-          <div className="space-y-14">
+          <div className="min-w-0 space-y-14">
             {groups.length ? (
               groups.map((g) => (
                 <Reveal key={g.c + q}>

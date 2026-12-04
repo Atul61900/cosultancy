@@ -150,12 +150,6 @@ export function BookingsPage() {
                     <dd className="mt-1 font-semibold text-ink">{booking.study_level}</dd>
                   </div>
                 </dl>
-                {booking.admin_notes && (
-                  <p className="mt-6 rounded-[10px] bg-ivory p-4 text-sm text-ink">
-                    <span className="font-bold text-navy">Counsellor note: </span>
-                    {booking.admin_notes}
-                  </p>
-                )}
               </li>
             ))}
           </ul>

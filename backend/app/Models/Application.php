@@ -3,10 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['user_id', 'destination_slug', 'university_slug', 'course_slug', 'intake', 'status', 'statement', 'admin_notes'])]
+// Admin notes belong to the admissions team, so they are excluded from the
+// JSON returned to students by the student-facing API.
+#[Hidden(['admin_notes'])]
 class Application extends Model
 {
     public const STATUS_SUBMITTED = 'submitted';

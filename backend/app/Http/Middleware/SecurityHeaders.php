@@ -40,6 +40,42 @@ class SecurityHeaders
     ];
 
     /**
+     * Server-rendered pages that contain personal data or privileged controls.
+     * They must never be cached by the browser or a shared proxy.
+     *
+     * @var list<string>
+     */
+    private const PRIVATE_PAGES = [
+        'admin',
+        'admin/*',
+        'site-management',
+        'site-management/*',
+    ];
+
+    /**
+     * Content-Security-Policy for the server-rendered administration panel.
+     *
+     * The panel uses inline <style> and <script> blocks, so 'unsafe-inline' is
+     * required; everything else is locked to this origin. Image previews may
+     * point at remote https URLs that administrators paste into content forms.
+     * The React SPA is intentionally not covered: Vite's dev server and the
+     * single-file build rely on inline scripts.
+     */
+    private const ADMIN_CONTENT_SECURITY_POLICY = "default-src 'self'; "
+        ."base-uri 'self'; "
+        ."form-action 'self'; "
+        ."frame-ancestors 'self'; "
+        ."object-src 'none'; "
+        // blob: is required by the image crop/preview scripts, which build
+        // object URLs from the file the administrator selected.
+        ."img-src 'self' data: blob: https:; "
+        ."style-src 'self' 'unsafe-inline'; "
+        ."script-src 'self' 'unsafe-inline'; "
+        ."font-src 'self' data:; "
+        ."connect-src 'self'; "
+        ."worker-src 'self' blob:";
+
+    /**
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next
@@ -80,6 +116,15 @@ class SecurityHeaders
 
         if ($request->is(...self::PRIVATE_API_PATHS)) {
             $headers->set('Cache-Control', 'no-store, private');
+        }
+
+        if ($request->is(...self::PRIVATE_PAGES)) {
+            // The administration panel renders personal data and privileged
+            // controls, so a browser or shared proxy must never keep a copy and
+            // the page may only load its own assets (stored-XSS defence).
+            $headers->set('Cache-Control', 'no-store, private, max-age=0');
+            $headers->set('Pragma', 'no-cache');
+            $headers->set('Content-Security-Policy', self::ADMIN_CONTENT_SECURITY_POLICY);
         }
 
         return $response;

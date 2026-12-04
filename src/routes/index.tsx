@@ -9,6 +9,7 @@ import UniversityDetailPage from "@/pages/Universities/UniversityDetailPage";
 import CoursesPage from "@/pages/Courses/CoursesPage";
 import CourseDetailPage from "@/pages/Courses/CourseDetailPage";
 import ServicesPage from "@/pages/Services/ServicesPage";
+import TestPreparationPage from "@/pages/TestPreparation/TestPreparationPage";
 import AboutPage from "@/pages/About/AboutPage";
 import BookingPage from "@/pages/Booking/BookingPage";
 import { BookingsPage, ProfilePage } from "@/pages/Auth/AccountPages";
@@ -53,6 +54,7 @@ export function AppRoutes() {
           <Route path="courses" element={<CoursesPage />} />
           <Route path="courses/:slug" element={<CourseDetailPage />} />
           <Route path="services" element={<ServicesPage />} />
+          <Route path="test-preparation" element={<TestPreparationPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="document-checklist" element={<DocumentChecklistPage />} />
           <Route path="scholarship-finder" element={<ScholarshipFinderPage />} />

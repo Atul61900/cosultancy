@@ -48,12 +48,33 @@ class ChatbotService
 
     /**
      * Whether an AI provider is configured and can be used for answers.
+     *
+     * An empty AI_PROVIDER means "no provider chosen", so the assistant must
+     * answer from the help centre instead of calling a default endpoint with a
+     * key that belongs to a different provider.
      */
     public function isConfigured(): bool
     {
-        $provider = (string) config('chatbot.provider');
+        $provider = $this->provider();
 
-        return $provider !== 'none' && filled(config('chatbot.api_key'));
+        return $provider !== '' && $provider !== 'none' && $this->apiKey() !== '';
+    }
+
+    /**
+     * The configured provider name, normalised so a stray space or capital in
+     * AI_PROVIDER cannot break the check above or the base-URL lookup.
+     */
+    private function provider(): string
+    {
+        return strtolower(trim((string) config('chatbot.provider')));
+    }
+
+    /**
+     * The API key without the surrounding whitespace editors like to add.
+     */
+    private function apiKey(): string
+    {
+        return trim((string) config('chatbot.api_key'));
     }
 
     /**
@@ -235,7 +256,7 @@ class ChatbotService
             ->connectTimeout((int) config('chatbot.connect_timeout', 10))
             ->baseUrl(rtrim($this->baseUrl(), '/'))
             ->withHeaders([
-                'Authorization' => 'Bearer '.(string) config('chatbot.api_key'),
+                'Authorization' => 'Bearer '.$this->apiKey(),
                 'Content-Type' => 'application/json',
             ])
             ->post('/chat/completions', $payload);
@@ -268,7 +289,7 @@ class ChatbotService
     private function payload(array $messages): array
     {
         $payload = [
-            'model' => (string) config('chatbot.model'),
+            'model' => trim((string) config('chatbot.model')),
             'temperature' => (float) config('chatbot.temperature'),
             'messages' => $messages,
         ];
@@ -306,13 +327,15 @@ class ChatbotService
      */
     private function baseUrl(): string
     {
-        $configured = (string) config('chatbot.base_url');
+        // Trimmed: an .env line such as "AI_BASE_URL= https://..." would
+        // otherwise build an invalid request URL and every answer would fail.
+        $configured = trim((string) config('chatbot.base_url'));
 
         if ($configured !== '') {
             return $configured;
         }
 
-        return match (strtolower((string) config('chatbot.provider'))) {
+        return match ($this->provider()) {
             'google', 'gemini' => 'https://generativelanguage.googleapis.com/v1beta/openai',
             default => 'https://api.openai.com/v1',
         };

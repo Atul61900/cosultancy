@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "node scripts/dev.mjs",
+    "backend": "cd backend && php artisan serve --host=127.0.0.1 --port=8173",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -6,26 +6,27 @@ import { OFFICE_LOCATION } from "@/data/brand";
 import { DESTINATIONS } from "@/data/destinations";
 import { useApiData } from "@/hooks/useApiData";
 import { useSite } from "@/hooks/useSite";
+import { safeExternalUrl } from "@/utils/url";
 import type { Destination } from "@/types";
 
+// Core pages only — the study tools (explorer, finder, calculator,
+// checklist, scholarship finder, shortlist) are linked from the home page
+// sections and the student dashboard, so the footer column stays scannable.
 const QUICK = [
   { label: "Home", to: "/" },
-  { label: "Destination Explorer", to: "/explorer" },
   { label: "About Us", to: "/about" },
   { label: "Services", to: "/services" },
+  { label: "Test Preparation", to: "/test-preparation" },
   { label: "Universities", to: "/universities" },
-  { label: "Saved Universities", to: "/shortlist" },
-  { label: "Study Destination Finder", to: "/study-destination-finder" },
-  { label: "Study Cost Calculator", to: "/study-cost-calculator" },
-  { label: "Document Checklist", to: "/document-checklist" },
-  { label: "Scholarship Finder", to: "/scholarship-finder" },
   { label: "Courses", to: "/courses" },
   { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ];
 const SHORT: Record<string, string> = { uk: "UK", usa: "USA" };
 
-const heading = "mb-6 text-xs font-bold uppercase tracking-[0.2em] text-gold";
+// Footer column headings: slightly larger than the old 12px label so the three
+// sections read as headings, with a touch less letter-spacing to stay compact.
+const heading = "mb-6 text-[13.5px] font-bold uppercase tracking-[0.17em] text-gold";
 const link = "text-[15px] text-white/70 transition-colors hover:text-white";
 
 export function Footer() {
@@ -39,13 +40,20 @@ export function Footer() {
           <Logo light />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/65">{site.description}</p>
           <ul className="mt-7 flex gap-3">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/15 text-white/80 transition-all hover:-translate-y-0.5 hover:border-gold hover:text-gold">
-                  {SOCIAL_ICONS[s.label]}
-                </a>
-              </li>
-            ))}
+            {site.social.map((s) => {
+              // Social links are stored in the admin panel; skip anything that
+              // is not a real web URL so a javascript: value can never run.
+              const href = safeExternalUrl(s.href);
+              if (!href) return null;
+
+              return (
+                <li key={s.label}>
+                  <a href={href} aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/15 text-white/80 transition-all hover:-translate-y-0.5 hover:border-gold hover:text-gold">
+                    {SOCIAL_ICONS[s.label]}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -79,8 +87,6 @@ export function Footer() {
             <li className="flex gap-3"><Mail className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden /><span className="break-all">{site.email}</span></li>
             {site.website && <li className="flex gap-3"><Clock className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden /><a className="break-all hover:text-white" href={`https://${site.website.replace(/^https?:\/\//, "")}`} target="_blank" rel="noopener noreferrer">{site.website}</a></li>}
             {site.hours[0] && <li className="flex gap-3"><Clock className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden /><span>{site.hours[0].days}<br />{site.hours[0].time}</span></li>}
-            {site.openingStatus && <li className="text-xs text-white/50">{site.openingStatus}</li>}
-            {site.ratingLabel && <li className="text-xs text-white/50">{site.ratingLabel}</li>}
           </ul>
         </div>
       </div>

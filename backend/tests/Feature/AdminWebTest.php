@@ -230,6 +230,24 @@ class AdminWebTest extends TestCase
         $this->assertDatabaseMissing('destinations', ['id' => $destination->id]);
     }
 
+    public function test_admin_pages_are_never_cached_and_lock_down_their_origin(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $response = $this->actingAs($admin, 'web')->get('/admin');
+
+        $response->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+
+        $policy = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("default-src 'self'", $policy);
+        $this->assertStringContainsString("frame-ancestors 'self'", $policy);
+        $this->assertStringContainsString("object-src 'none'", $policy);
+    }
+
     public function test_admin_cannot_remove_the_last_administrator(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);

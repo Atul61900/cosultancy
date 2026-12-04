@@ -1190,6 +1190,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SiteSettingSeeder::class,
+            TestPrepSeeder::class,
             ScholarshipSeeder::class,
             DocumentRequirementSeeder::class,
             ExplorerFieldsSeeder::class,

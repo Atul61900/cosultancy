@@ -28,6 +28,7 @@ use App\Http\Controllers\Api\ScholarshipsController as ApiScholarshipsController
 use App\Http\Controllers\Api\ServicesController as ApiServicesController;
 use App\Http\Controllers\Api\SiteController as ApiSiteController;
 use App\Http\Controllers\Api\TestimonialsController as ApiTestimonialsController;
+use App\Http\Controllers\Api\TestPrepController as ApiTestPrepController;
 use App\Http\Controllers\Api\UniversitiesController as ApiUniversitiesController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,7 @@ Route::get('universities/{university:slug}', [ApiUniversitiesController::class, 
 Route::get('courses', [ApiCoursesController::class, 'index']);
 Route::get('courses/{course:slug}', [ApiCoursesController::class, 'show']);
 Route::get('services', [ApiServicesController::class, 'index']);
+Route::get('test-prep', [ApiTestPrepController::class, 'index']);
 Route::get('site', [ApiSiteController::class, 'index']);
 Route::get('scholarships', [ApiScholarshipsController::class, 'index']);
 Route::get('testimonials', [ApiTestimonialsController::class, 'index']);

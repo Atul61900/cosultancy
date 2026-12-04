@@ -217,6 +217,50 @@ class ChatbotApiTest extends TestCase
         Http::assertSent(fn (Request $request): bool => ($request['reasoning_effort'] ?? null) === 'low');
     }
 
+    public function test_chatbot_answers_from_the_help_centre_when_the_provider_setting_is_blank(): void
+    {
+        config([
+            'chatbot.provider' => '',
+            'chatbot.api_key' => 'test-api-key',
+        ]);
+
+        Http::fake();
+
+        $this->postJson('/api/chatbot', ['question' => 'Hello'])
+            ->assertOk()
+            ->assertJsonPath('source', 'development');
+
+        // A blank provider must not fall back to a default endpoint: the key
+        // probably belongs to another provider, so the call could only fail.
+        Http::assertNothingSent();
+    }
+
+    public function test_chatbot_trims_whitespace_from_the_provider_configuration(): void
+    {
+        config([
+            'chatbot.provider' => ' openai ',
+            'chatbot.api_key' => ' test-api-key ',
+            'chatbot.model' => ' test-model ',
+            'chatbot.base_url' => ' https://api.example.com/v1 ',
+            'chatbot.temperature' => 0.4,
+        ]);
+
+        Http::fake([
+            '*' => Http::response([
+                'choices' => [['message' => ['content' => 'Trimmed answer']]],
+            ]),
+        ]);
+
+        $this->postJson('/api/chatbot', ['question' => 'Hello'])
+            ->assertOk()
+            ->assertJsonPath('source', 'ai')
+            ->assertJsonPath('message', 'Trimmed answer');
+
+        Http::assertSent(fn (Request $request): bool => $request->url() === 'https://api.example.com/v1/chat/completions'
+            && ($request['model'] ?? null) === 'test-model'
+            && $request->hasHeader('Authorization', 'Bearer test-api-key'));
+    }
+
     public function test_chatbot_answers_from_the_help_centre_when_ai_is_not_configured(): void
     {
         config([

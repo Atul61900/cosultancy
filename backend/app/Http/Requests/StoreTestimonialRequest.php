@@ -35,7 +35,8 @@ class StoreTestimonialRequest extends ApiFormRequest
             'code' => ['nullable', 'string', 'max:10'],
             'university' => ['nullable', 'string', 'max:255'],
             'quote' => ['required', 'string', 'max:2000'],
-            'image' => ['required', 'url', 'max:2048'],
+            // Images are rendered with an <img src>, so restrict them to web URLs.
+            'image' => ['required', 'url:http,https', 'max:2048'],
             'is_featured' => ['required', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:0'],
             'status' => ['required', 'string', 'in:active,draft'],

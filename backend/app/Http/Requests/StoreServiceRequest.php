@@ -45,7 +45,8 @@ class StoreServiceRequest extends ApiFormRequest
             'intro' => ['nullable', 'string', 'max:5000'],
             'benefits' => ['nullable', 'array', 'max:50'],
             'steps' => ['nullable', 'array', 'max:50'],
-            'image' => ['required', 'url', 'max:2048'],
+            // Images are rendered with an <img src>, so restrict them to web URLs.
+            'image' => ['required', 'url:http,https', 'max:2048'],
             'status' => ['required', 'string', 'in:active,draft'],
         ];
     }

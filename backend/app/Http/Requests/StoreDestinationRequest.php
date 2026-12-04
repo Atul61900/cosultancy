@@ -45,8 +45,9 @@ class StoreDestinationRequest extends ApiFormRequest
             'tagline' => ['required', 'string', 'max:255'],
             'summary' => ['required', 'string', 'max:2000'],
             'description' => ['nullable', 'string', 'max:10000'],
-            'image' => ['required', 'url', 'max:2048'],
-            'hero_image' => ['required', 'url', 'max:2048'],
+            // Images are rendered with an <img src>, so restrict them to web URLs.
+            'image' => ['required', 'url:http,https', 'max:2048'],
+            'hero_image' => ['required', 'url:http,https', 'max:2048'],
             'image_alt' => ['required', 'string', 'max:255'],
             'fields' => ['nullable', 'array', 'max:20'],
             'intro' => ['nullable', 'array', 'max:10'],

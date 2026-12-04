@@ -36,10 +36,13 @@ class UpdateSiteSettingRequest extends FormRequest
             'short_name' => ['required', 'string', 'max:100'],
             'tagline' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
-            'email' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'string', 'email:filter', 'max:255'],
             'phone' => ['nullable', 'string', 'max:100'],
             'mobile' => ['nullable', 'string', 'max:100'],
-            'website' => ['nullable', 'string', 'max:255'],
+            // The frontend prefixes a scheme to this value before using it as a
+            // link, so it only has to be a plain host/path without whitespace,
+            // markup or control characters.
+            'website' => ['nullable', 'string', 'max:255', 'regex:/^[^\s<>"\x00-\x1F]+$/'],
             'address' => ['nullable', 'string', 'max:255'],
             'address_note' => ['nullable', 'string', 'max:255'],
             'opening_status' => ['nullable', 'string', 'max:100'],
@@ -49,7 +52,10 @@ class UpdateSiteSettingRequest extends FormRequest
             'hours.*.time' => ['required_with:hours', 'string', 'max:100'],
             'social' => ['nullable', 'array', 'max:10'],
             'social.*.label' => ['required_with:social', 'string', 'max:100'],
-            'social.*.href' => ['required_with:social', 'string', 'max:500'],
+            // Social links are rendered as anchors on the public site, so only
+            // web URLs are accepted. A bare "url" rule would also allow schemes
+            // such as javascript:, which would turn the link into stored XSS.
+            'social.*.href' => ['required_with:social', 'url:http,https', 'max:500'],
         ];
     }
 }

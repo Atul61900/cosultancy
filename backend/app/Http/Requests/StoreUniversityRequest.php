@@ -45,7 +45,8 @@ class StoreUniversityRequest extends ApiFormRequest
             'code' => ['required', 'string', 'max:10'],
             'city' => ['required', 'string', 'max:100'],
             'university_type' => ['required', 'string', 'in:Public,Private'],
-            'image' => ['required', 'url', 'max:2048'],
+            // Images are rendered with an <img src>, so restrict them to web URLs.
+            'image' => ['required', 'url:http,https', 'max:2048'],
             'image_caption' => ['nullable', 'string', 'max:255'],
             'overview' => ['nullable', 'string', 'max:5000'],
             'levels' => ['nullable', 'array', 'max:20'],

@@ -63,4 +63,26 @@ class SiteApiTest extends TestCase
 
         $this->getJson('/api/site')->assertJsonPath('name', 'EDUCITY International');
     }
+
+    public function test_admin_cannot_save_links_with_an_unsafe_scheme(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        // A stored "javascript:" link would be executed the moment a visitor
+        // clicked a footer social icon, so the URL scheme must be validated.
+        $this->actingAs($admin, 'web')
+            ->from(route('admin.site-settings.edit'))
+            ->put(route('admin.site-settings.update'), [
+                'name' => 'EDUCITY',
+                'short_name' => 'EduCity',
+                'tagline' => 'International Education Pvt. Ltd.',
+                'email' => 'not-an-email',
+                'social' => [
+                    ['label' => 'Facebook', 'href' => 'javascript:alert(document.cookie)'],
+                ],
+            ])
+            ->assertSessionHasErrors(['email', 'social.0.href']);
+
+        $this->assertDatabaseCount('site_settings', 0);
+    }
 }

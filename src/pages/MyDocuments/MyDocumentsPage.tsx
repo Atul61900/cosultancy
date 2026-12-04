@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { cn } from "@/utils/cn";
+import { safeExternalUrl } from "@/utils/url";
 import { ApiError, apiFetch } from "@/utils/api";
 
 interface DocSubmission {
@@ -66,6 +67,13 @@ export function MyDocumentsPage() {
     return <Clock className="h-4 w-4" aria-hidden />;
   };
 
+  /**
+   * Safe download link for a submission. The API sends an authenticated,
+   * same-origin URL; the record's storage path is only a last-resort fallback
+   * and any other scheme is dropped by safeExternalUrl.
+   */
+  const fileHref = (doc: DocSubmission) => safeExternalUrl(doc.file_url ?? doc.file_path);
+
   return (
     <>
       <PageHeader eyebrow="My Documents" title="Your document submissions" description="Track the review status of documents you've uploaded for our team." />
@@ -92,7 +100,11 @@ export function MyDocumentsPage() {
                       <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold", STATUS_CLASS[doc.status] ?? "bg-mist text-navy")}>
                         {iconFor(doc.status)} {STATUS_LABEL[doc.status] ?? doc.status}
                       </span>
-                      <a href={doc.file_url ?? doc.file_path} target="_blank" rel="noopener noreferrer" className="text-[12px] font-bold text-navy underline underline-offset-2">Open</a>
+                      {/* The download URL comes from the API: only real web or
+                          site-relative URLs are turned into a link. */}
+                      {fileHref(doc) && (
+                        <a href={fileHref(doc)} target="_blank" rel="noopener noreferrer" className="text-[12px] font-bold text-navy underline underline-offset-2">Open</a>
+                      )}
                       <button type="button" onClick={() => remove(doc.id)} className="text-[12px] font-bold text-red-600 hover:underline">Delete</button>
                     </div>
                   </div>

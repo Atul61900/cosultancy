@@ -8,6 +8,7 @@ import { SelectField } from "@/components/ui/Field";
 import { DESTINATIONS } from "@/data/destinations";
 import { LEVELS, SUBJECTS } from "@/data/courses";
 import { useApiData } from "@/hooks/useApiData";
+import { safeExternalUrl } from "@/utils/url";
 import type { Destination } from "@/types";
 
 interface Scholarship {
@@ -132,9 +133,11 @@ export function ScholarshipFinderPage() {
                           )}
                         </div>
                         <div className="mt-4">
-                          <a href={s.official_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-navy underline underline-offset-2">
-                            Official information <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                          </a>
+                          {safeExternalUrl(s.official_link) && (
+                            <a href={safeExternalUrl(s.official_link)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-navy underline underline-offset-2">
+                              Official information <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                            </a>
+                          )}
                         </div>
                       </li>
                     </Reveal>

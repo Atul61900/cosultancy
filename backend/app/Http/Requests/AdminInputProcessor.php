@@ -332,7 +332,15 @@ class AdminInputProcessor
 
             Validator::make(
                 [$field => $request->file($field)],
-                [$field => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048']],
+                [$field => [
+                    'required',
+                    'file',
+                    'mimes:jpg,jpeg,png,webp',
+                    // The extension rule stops a file whose contents claim to be
+                    // an image from being stored under an executable extension.
+                    'extensions:jpg,jpeg,png,webp',
+                    'max:2048',
+                ]],
             )->validate();
 
             $path = Storage::disk('public')->putFile('uploads/'.Str::slug($field), $request->file($field));

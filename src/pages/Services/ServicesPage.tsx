@@ -90,7 +90,15 @@ export default function ServicesPage() {
             <p className="eyebrow mb-3">Also available</p>
             <h2 className="text-3xl font-extrabold">{TEST_PREP.title}</h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">{TEST_PREP.text}</p>
-            <Button to="/contact" variant="outline" className="mt-6" arrow>Ask About Test Prep</Button>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {TEST_PREP.tests.map((t) => (
+                <li key={t} className="rounded-full border border-line bg-ivory px-3.5 py-1.5 text-[13px] font-bold text-navy">{t}</li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button to={TEST_PREP.to} arrow>Explore Test Preparation</Button>
+              <Button to="/contact" variant="outline">Ask About Test Prep</Button>
+            </div>
           </div>
         </div>
       </section>

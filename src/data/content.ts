@@ -14,7 +14,7 @@ export const SERVICE_NAV: NavItem[] = [
   { label: "University Selection", to: "/services#university-selection" },
   { label: "Application Assistance", to: "/services#application-assistance" },
   { label: "Visa Guidance", to: "/services#visa-guidance" },
-  { label: "Test Preparation", to: "/services#test-preparation" },
+  { label: "Test Preparation", to: "/test-preparation" },
   { label: "Scholarship Guidance", to: "/services#scholarship-guidance" },
 ];
 
@@ -142,8 +142,10 @@ export const SERVICES: Service[] = [
 
 export const TEST_PREP = {
   title: "Test Preparation",
-  text: "Guidance on English-language and admission tests such as IELTS, PTE, TOEFL and others required by your chosen universities. Content and schedules are placeholders and can be edited.",
+  text: "Prepare for IELTS, TOEFL, GMAT, GRE and SAT with internationally certified teachers. Explore test formats, modules, dates and class options on our Test Preparation page.",
   image: IMG.svcTest,
+  to: "/test-preparation",
+  tests: ["IELTS", "TOEFL", "GMAT", "GRE", "SAT"],
 };
 
 // DEMO PROFILES – editable names and positions.

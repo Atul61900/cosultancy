@@ -15,6 +15,7 @@ import { COURSES } from "@/data/courses";
 import { useApiData } from "@/hooks/useApiData";
 import type { Course, Destination, University } from "@/types";
 import { cn } from "@/utils/cn";
+import { safeExternalUrl } from "@/utils/url";
 
 interface Scholarship {
   id: number;
@@ -112,7 +113,7 @@ export function ExplorerPage() {
           {!selected ? (
             <motion.div key="popular" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
               <div className="mt-12">
-                  <SectionHeading eyebrow="Popular destinations" title="Start with a destination" subtitle="Choose one of our most popular study destinations below, or click a highlighted country on the map." />
+                  <SectionHeading eyebrow="Popular destinations" title="Start with a destination" subtitle="Choose one of our most popular study destinations below, or select a highlighted country on the map." />
                   {visibleCountries.length === 0 ? (
                     <div className="mt-8">
                       <EmptyState
@@ -239,13 +240,21 @@ export function ExplorerPage() {
                                 <p className="mt-2 text-[13px] text-muted">No scholarships listed yet. Our counsellors can advise on funding options.</p>
                               ) : (
                                 <ul className="mt-3 space-y-3">
-                                  {countryScholarships.slice(0, 6).map((s) => (
-                                    <li key={s.id} className="rounded-[10px] border border-line p-3">
-                                      <p className="text-[13px] font-bold text-navy">{s.title}</p>
-                                      <p className="text-[11px] text-muted">{s.provider}</p>
-                                      <a href={s.official_link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[12px] font-bold text-navy underline underline-offset-2">Official information</a>
-                                    </li>
-                                  ))}
+                                  {countryScholarships.slice(0, 6).map((s) => {
+                                    // Scholarship links are entered in the admin
+                                    // panel: render only genuine web URLs.
+                                    const href = safeExternalUrl(s.official_link);
+
+                                    return (
+                                      <li key={s.id} className="rounded-[10px] border border-line p-3">
+                                        <p className="text-[13px] font-bold text-navy">{s.title}</p>
+                                        <p className="text-[11px] text-muted">{s.provider}</p>
+                                        {href && (
+                                          <a href={href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[12px] font-bold text-navy underline underline-offset-2">Official information</a>
+                                        )}
+                                      </li>
+                                    );
+                                  })}
                                 </ul>
                               )}
                             </div>

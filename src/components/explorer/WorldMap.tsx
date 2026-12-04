@@ -65,7 +65,7 @@ export function WorldMap({ countries, selectedSlug, onSelect }: WorldMapProps) {
     <div className="relative overflow-hidden rounded-[14px] border border-line bg-mist">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-2.5">
         <p className="text-[12px] font-bold text-navy">
-          {hovered ? (hovered.slug ? `Explore ${hovered.name}` : hovered.name) : "Hover over a country · click a highlighted country to explore"}
+          {hovered ? (hovered.slug ? `Explore ${hovered.name}` : hovered.name) : "Select a highlighted country to explore"}
         </p>
         <div className="flex items-center gap-3 text-[11px] font-semibold text-muted">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-gold" /> Available</span>
@@ -101,9 +101,9 @@ export function WorldMap({ countries, selectedSlug, onSelect }: WorldMapProps) {
                 onMouseEnter={() => setHovered({ name: path.name, slug: path.slug })}
                 onMouseLeave={() => setHovered(null)}
                 onClick={() => path.slug && onSelect(path.slug)}
-                aria-label={path.slug ? `${path.name} — click to explore` : path.name}
+                aria-label={path.slug ? `${path.name} — select to explore` : path.name}
               >
-                <title>{path.slug ? `${path.name} — click to explore` : path.name}</title>
+                <title>{path.slug ? `${path.name} — select to explore` : path.name}</title>
               </path>
             );
           })}

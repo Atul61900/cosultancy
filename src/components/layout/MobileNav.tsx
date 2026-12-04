@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, ChevronDown, LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
@@ -14,13 +14,16 @@ import type { Destination, NavItem, Service } from "@/types";
 import { cn } from "@/utils/cn";
 import { Hamburger } from "./Hamburger";
 
-const row = "flex min-h-[52px] w-full items-center justify-between border-b border-line text-[1.05rem] font-bold text-navy";
+// Drawer typography: 19px rows with a taller 56px hit area read comfortably at
+// arm's length on a phone, and 17px sub-links keep the hierarchy clear.
+const row = "flex min-h-[56px] w-full items-center justify-between gap-3 border-b border-line text-[1.1875rem] font-bold text-navy transition-colors hover:text-gold-dark";
+const activeRow = "text-gold-dark";
 
-function Group({ label, children }: { label: string; children: React.ReactNode }) {
+function Group({ label, active, children }: { label: string; active: boolean; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div>
-      <button type="button" className={row} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={cn(row, active && activeRow)} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {label}
         <ChevronDown className={cn("h-5 w-5 text-muted transition-transform duration-300", open && "rotate-180")} aria-hidden />
       </button>
@@ -44,6 +47,7 @@ interface MobileNavProps {
 export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
   useBodyLock(open);
   const { user, initializing } = useAuth();
+  const { pathname } = useLocation();
   const { data: destinations } = useApiData<Destination[]>("/destinations", DESTINATIONS);
   const { data: services } = useApiData<Service[]>("/services", SERVICES);
   const serviceLinks = useMemo<NavItem[]>(() => {
@@ -57,7 +61,9 @@ export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
 
     return links;
   }, [services]);
-  const sub = "flex min-h-[44px] items-center gap-3 rounded-lg px-2 text-[15px] font-semibold text-ink/85 hover:bg-mist";
+  const sub = "flex min-h-[48px] items-center gap-3 rounded-lg px-2 text-[1.0625rem] font-semibold text-ink/85 transition-colors hover:bg-mist hover:text-navy";
+  // Shared style for the account actions pinned to the bottom of the drawer.
+  const pill = "flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-line text-[16px] font-semibold text-navy";
 
   return (
     <AnimatePresence>
@@ -77,8 +83,8 @@ export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
               <Hamburger open onClick={onClose} />
             </div>
             <nav className="flex-1 overflow-y-auto px-5 pb-6 pt-2" onClick={(e) => (e.target as HTMLElement).closest("a") && onClose()}>
-              <NavLink to="/" end className={row}>Home</NavLink>
-              <Group label="Study Destinations">
+              <NavLink to="/" end className={({ isActive }) => cn(row, isActive && activeRow)}>Home</NavLink>
+              <Group label="Study Destinations" active={pathname.startsWith("/destinations")}>
                 <ul className="grid grid-cols-1 gap-0.5">
                   {destinations.map((d) => (
                     <li key={d.slug}>
@@ -92,9 +98,9 @@ export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
                   </li>
                 </ul>
               </Group>
-              <NavLink to="/universities" className={row}>Universities</NavLink>
-              <NavLink to="/courses" className={row}>Courses</NavLink>
-              <Group label="Services">
+              <NavLink to="/universities" className={({ isActive }) => cn(row, isActive && activeRow)}>Universities</NavLink>
+              <NavLink to="/courses" className={({ isActive }) => cn(row, isActive && activeRow)}>Courses</NavLink>
+              <Group label="Services" active={pathname.startsWith("/services") || pathname.startsWith("/test-preparation")}>
                 <ul>
                   {serviceLinks.map((s) => (
                     <li key={s.to}>
@@ -103,9 +109,9 @@ export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
                   ))}
                 </ul>
               </Group>
-              <NavLink to="/about" className={row}>About Us</NavLink>
-              <NavLink to="/contact" className={row}>Contact</NavLink>
-              <NavLink to="/faq" className={row}>FAQ</NavLink>
+              <NavLink to="/about" className={({ isActive }) => cn(row, isActive && activeRow)}>About Us</NavLink>
+              <NavLink to="/contact" className={({ isActive }) => cn(row, isActive && activeRow)}>Contact</NavLink>
+              <NavLink to="/faq" className={({ isActive }) => cn(row, isActive && activeRow)}>FAQ</NavLink>
             </nav>
             <div className="shrink-0 space-y-3 border-t border-line bg-white p-5">
               {initializing ? (
@@ -116,38 +122,38 @@ export function MobileNav({ open, onClose, onLogout }: MobileNavProps) {
                 <Button to="/book-consultation" size="lg" full arrow>Book a Consultation</Button>
               )}
               {initializing ? (
-                <p className="flex h-12 items-center justify-center text-[15px] font-semibold text-muted">Checking session…</p>
+                <p className="flex h-12 items-center justify-center text-[16px] font-semibold text-muted">Checking session…</p>
               ) : user ? (
                 <>
                   <div className="border-b border-line pb-3 text-center">
                     <p className="eyebrow !text-[0.58rem]">Signed in as</p>
-                    <p className="mt-1 truncate text-sm font-bold text-navy">{user.name}</p>
+                    <p className="mt-1 truncate text-[15px] font-bold text-navy">{user.name}</p>
                   </div>
-                  <Link to="/profile" onClick={onClose} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy">
+                  <Link to="/profile" onClick={onClose} className={pill}>
                     <UserRound className="h-[18px] w-[18px]" aria-hidden /> My Profile
                   </Link>
-                  <Link to="/bookings" onClick={onClose} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy">
+                  <Link to="/bookings" onClick={onClose} className={pill}>
                     <CalendarDays className="h-[18px] w-[18px]" aria-hidden /> My Bookings
                   </Link>
                   {user?.role !== "admin" && (
-                    <Link to="/dashboard" onClick={onClose} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy">
+                    <Link to="/dashboard" onClick={onClose} className={pill}>
                       <LayoutDashboard className="h-[18px] w-[18px]" aria-hidden /> My Dashboard
                     </Link>
                   )}
                   <button
                     type="button"
                     onClick={() => { onClose(); void onLogout(); }}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy"
+                    className={cn(pill, "text-red-600 hover:border-red-200 hover:bg-red-50")}
                   >
                     <LogOut className="h-[18px] w-[18px]" aria-hidden /> Logout
                   </button>
                 </>
               ) : (
                 <>
-                  <Link to="/login" onClick={onClose} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy">
+                  <Link to="/login" onClick={onClose} className={pill}>
                     <UserRound className="h-[18px] w-[18px]" aria-hidden /> Login
                   </Link>
-                  <Link to="/register" onClick={onClose} className="flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line text-[15px] font-semibold text-navy">
+                  <Link to="/register" onClick={onClose} className={pill}>
                     Register
                   </Link>
                 </>

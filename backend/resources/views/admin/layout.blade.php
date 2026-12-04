@@ -123,6 +123,7 @@
         <a class="nav-link {{ request()->routeIs('admin.academic-profiles.*') ? 'active' : '' }}" href="{{ route('admin.academic-profiles.index') }}">Academic profiles</a>
 
         <div class="nav-title">Content</div>
+        <a class="nav-link {{ request()->routeIs('admin.test-preparation.*') ? 'active' : '' }}" href="{{ route('admin.test-preparation.edit') }}">Test Preparation</a>
         @foreach (App\Http\Requests\AdminInputProcessor::resources() as $resource)
             @if ($resource !== 'users')
                 @php($resourceTitle = App\Http\Requests\AdminInputProcessor::viewConfig($resource)['title'])

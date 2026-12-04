@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'status',
     'admin_notes',
 ])]
+// Counsellor notes are internal: the administration panel labels them "Notes
+// (not shown to the student)", so they must never appear in a serialised
+// booking returned to the student-facing API.
+#[Hidden(['admin_notes'])]
 class Booking extends Model
 {
     /** @use HasFactory<BookingFactory> */

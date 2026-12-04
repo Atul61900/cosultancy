@@ -109,6 +109,59 @@ export interface Service {
   steps: string[];
 }
 
+/* ------------------------------------------------------------------ *
+ * Test preparation (IELTS, TOEFL, GMAT, GRE, SAT)
+ * ------------------------------------------------------------------ */
+
+export interface TestPrepTable {
+  columns: string[];
+  rows: string[][];
+  caption?: string;
+}
+
+export interface TestPrepSection {
+  title: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  table?: TestPrepTable;
+  /** Footnotes for tables marked with superscript numbers. */
+  notes?: string[];
+}
+
+export interface TestPrepStat {
+  label: string;
+  value: string;
+}
+
+export interface TestPrepExam {
+  slug: string;
+  name: string;
+  /** Indefinite article for the test name: "an IELTS", "a TOEFL", "an SAT". */
+  article: "a" | "an";
+  short: string;
+  headline: string;
+  intro: string[];
+  stats: TestPrepStat[];
+  image: string;
+  sections: TestPrepSection[];
+}
+
+/** Page-level copy and exam content served by GET /api/test-prep. */
+export interface TestPrepContent {
+  eyebrow: string | null;
+  heroTitle: string | null;
+  heroAccent: string | null;
+  description: string | null;
+  heroImage: string | null;
+  introEyebrow: string | null;
+  intro: string | null;
+  disclaimerTitle: string | null;
+  disclaimer: string | null;
+  ctaTitle: string | null;
+  ctaText: string | null;
+  exams: TestPrepExam[];
+}
+
 export interface TeamMember {
   name: string;
   role: string;
@@ -180,7 +233,6 @@ export interface BookingRecord {
   consultation_type: string;
   message: string | null;
   status: "pending" | "confirmed" | "completed" | "cancelled";
-  admin_notes: string | null;
   created_at: string | null;
 }
 

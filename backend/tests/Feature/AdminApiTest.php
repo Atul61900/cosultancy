@@ -72,4 +72,26 @@ class AdminApiTest extends TestCase
 
         $this->assertDatabaseMissing('destinations', ['slug' => 'test-destination']);
     }
+
+    public function test_admin_content_rejects_non_web_image_urls(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        // Image fields render as <img src>, and legacy browsers execute
+        // javascript:/data: payloads there, so only web URLs are allowed.
+        $this->actingAs($admin, 'sanctum')->postJson('/api/admin/destinations', [
+            'name' => 'Unsafe Destination',
+            'slug' => 'unsafe-destination',
+            'country_code' => 'au',
+            'region' => 'Oceania',
+            'tagline' => 'Rejected destination.',
+            'summary' => 'Rejected in a feature test.',
+            'image' => 'javascript:alert(1)//',
+            'hero_image' => 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+            'image_alt' => 'Unsafe image',
+            'status' => 'active',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['image', 'hero_image']);
+
+        $this->assertDatabaseMissing('destinations', ['slug' => 'unsafe-destination']);
+    }
 }

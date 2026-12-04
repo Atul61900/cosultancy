@@ -315,9 +315,13 @@ export function ChatWidget() {
 
                     {thinking && (
                       <div className="flex justify-start">
-                        <div className="flex items-center gap-1 rounded-[14px] rounded-bl-sm border border-line bg-white px-4 py-3 shadow-soft" aria-label="Assistant is typing">
+                        <div
+                          className="flex items-center gap-[5px] rounded-[14px] rounded-bl-sm border border-line bg-white px-4 py-3.5 shadow-soft"
+                          role="status"
+                          aria-label="Assistant is typing"
+                        >
                           {[0, 1, 2].map((dot) => (
-                            <motion.span key={dot} className="h-1.5 w-1.5 rounded-full bg-gold-dark" animate={{ opacity: [0.35, 1, 0.35] }} transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.15 }} />
+                            <span key={dot} className="chat-typing-dot block h-[7px] w-[7px] rounded-full bg-gold-dark" />
                           ))}
                         </div>
                       </div>

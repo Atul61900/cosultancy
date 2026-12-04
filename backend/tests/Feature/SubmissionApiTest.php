@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AcademicProfile;
+use App\Models\Application;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -144,6 +145,43 @@ class SubmissionApiTest extends TestCase
         $this->postJson('/api/contact', [])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['name', 'email', 'subject', 'message']);
+    }
+
+    public function test_internal_staff_notes_are_never_returned_to_students(): void
+    {
+        $student = User::factory()->create();
+
+        Booking::factory()->create([
+            'user_id' => $student->id,
+            'admin_notes' => 'Internal: discuss the study gap before the visa file.',
+        ]);
+
+        Application::query()->create([
+            'user_id' => $student->id,
+            'destination_slug' => 'australia',
+            'status' => Application::STATUS_UNDER_REVIEW,
+            'admin_notes' => 'Internal: shortlist Monash for the February intake.',
+        ]);
+
+        $bookings = $this->actingAs($student, 'sanctum')
+            ->getJson('/api/me/bookings')
+            ->assertOk();
+
+        $bookings->assertJsonMissingPath('0.admin_notes');
+        $this->assertStringNotContainsString(
+            'Internal: discuss the study gap before the visa file.',
+            (string) $bookings->getContent(),
+        );
+
+        $applications = $this->actingAs($student, 'sanctum')
+            ->getJson('/api/me/applications')
+            ->assertOk();
+
+        $applications->assertJsonMissingPath('0.admin_notes');
+        $this->assertStringNotContainsString(
+            'Internal: shortlist Monash for the February intake.',
+            (string) $applications->getContent(),
+        );
     }
 
     /**
