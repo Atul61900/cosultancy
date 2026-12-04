@@ -12,17 +12,17 @@
         </div>
         <div class="field field-wide">
             <label for="section-{{ $examIndex }}-{{ $sectionKey }}-paragraphs">Paragraphs</label>
-            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-paragraphs" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][paragraphs]" rows="4">{{ $section['paragraphs'] }}</textarea>
+            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-paragraphs" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][paragraphs]" rows="4" data-rich="1">{{ $section['paragraphs'] }}</textarea>
             <p class="field-help">Separate paragraphs with a blank line.</p>
         </div>
         <div class="field field-wide">
             <label for="section-{{ $examIndex }}-{{ $sectionKey }}-bullets">Bullets</label>
-            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-bullets" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][bullets]" rows="4">{{ $section['bullets'] }}</textarea>
+            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-bullets" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][bullets]" rows="4" data-rich="1">{{ $section['bullets'] }}</textarea>
             <p class="field-help">One bullet per line.</p>
         </div>
         <div class="field field-wide">
             <label for="section-{{ $examIndex }}-{{ $sectionKey }}-notes">Notes</label>
-            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-notes" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][notes]" rows="3">{{ $section['notes'] }}</textarea>
+            <textarea id="section-{{ $examIndex }}-{{ $sectionKey }}-notes" name="exams[{{ $examIndex }}][sections][{{ $sectionKey }}][notes]" rows="3" data-rich="1">{{ $section['notes'] }}</textarea>
             <p class="field-help">One note per line. These appear as numbered footnotes under the table.</p>
         </div>
         <div class="field field-wide">

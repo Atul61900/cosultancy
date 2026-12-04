@@ -18,6 +18,20 @@
         .exam-toolbar { margin-top: 4px; }
         .field textarea { min-height: 90px; }
         .field input[type="file"] { padding: 8px 10px; background: #f8fafc; cursor: pointer; }
+        /* Formatting editor: a small B / I toolbar plus an optional live preview. */
+        .rich-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .rich-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 32px; padding: 0; border: 1px solid #d6dde8; border-radius: 8px; background: #fff; color: #17233c; font-size: 15px; line-height: 1; cursor: pointer; }
+        .rich-btn:hover { border-color: #0b1b33; background: #f2f5fa; }
+        .rich-btn:focus-visible { outline: 2px solid #0b1b33; outline-offset: 1px; }
+        .rich-btn[aria-pressed="true"] { border-color: #0b1b33; background: #0b1b33; color: #fff; }
+        .rich-hint { color: #78869d; font-size: 12px; }
+        .rich-toggle { margin-left: auto; padding: 6px 10px; border: 1px solid #d6dde8; border-radius: 8px; background: #fff; color: #26344e; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .rich-toggle:hover { border-color: #0b1b33; }
+        .rich-toggle[aria-expanded="true"] { border-color: #0b1b33; background: #0b1b33; color: #fff; }
+        .rich-preview { margin-top: 8px; padding: 10px 12px; border: 1px dashed #cfd8e6; border-radius: 9px; background: #fbfcfe; color: #17233c; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+        .rich-preview strong { font-weight: 800; }
+        .rich-preview em { font-style: italic; }
+        .rich-preview-label { display: block; margin-bottom: 4px; color: #78869d; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     </style>
 
     <div class="page-head">
@@ -25,6 +39,15 @@
             <h2>Test preparation page</h2>
             <p>Every heading, paragraph, list and table on <strong>/test-preparation</strong> is edited here. Changes appear on the website after saving.</p>
         </div>
+    </div>
+
+    <div class="card card-pad" style="margin-bottom:18px">
+        <strong>Formatting</strong>
+        <p class="field-help" style="margin-top:6px">
+            Prose boxes have a <strong>B</strong> / <em>I</em> toolbar: select some text and press the button (or Ctrl+B / Ctrl+I).
+            The same markers also work if you type them yourself: <code>**bold**</code> and <code>*italic*</code>.
+            Use <em>Preview</em> to check the result before saving. Blank lines still separate paragraphs and each line is still one bullet or note.
+        </p>
     </div>
 
     <form class="card card-pad" method="POST" action="{{ route('admin.test-preparation.update') }}" enctype="multipart/form-data">
@@ -53,7 +76,7 @@
             </div>
             <div class="field field-wide">
                 <label for="description">Hero description</label>
-                <textarea id="description" name="description" rows="3">{{ old('description', $settings->description) }}</textarea>
+                <textarea id="description" name="description" rows="3" data-rich="1">{{ old('description', $settings->description) }}</textarea>
             </div>
             <div class="field field-wide">
                 <label for="hero_image">Hero image</label>
@@ -69,7 +92,7 @@
             </div>
             <div class="field field-wide">
                 <label for="intro">Intro text</label>
-                <textarea id="intro" name="intro" rows="5">{{ old('intro', $settings->intro) }}</textarea>
+                <textarea id="intro" name="intro" rows="5" data-rich="1">{{ old('intro', $settings->intro) }}</textarea>
             </div>
             <div class="field">
                 <label for="disclaimer_title">Notice heading</label>
@@ -81,11 +104,11 @@
             </div>
             <div class="field field-wide">
                 <label for="disclaimer">Notice text</label>
-                <textarea id="disclaimer" name="disclaimer" rows="3">{{ old('disclaimer', $settings->disclaimer) }}</textarea>
+                <textarea id="disclaimer" name="disclaimer" rows="3" data-rich="1">{{ old('disclaimer', $settings->disclaimer) }}</textarea>
             </div>
             <div class="field field-wide">
                 <label for="cta_text">CTA text</label>
-                <textarea id="cta_text" name="cta_text" rows="3">{{ old('cta_text', $settings->cta_text) }}</textarea>
+                <textarea id="cta_text" name="cta_text" rows="3" data-rich="1">{{ old('cta_text', $settings->cta_text) }}</textarea>
             </div>
         </div>
 
@@ -193,7 +216,7 @@
                         </div>
                         <div class="field field-wide">
                             <label for="exam-{{ $i }}-intro">Intro paragraphs</label>
-                            <textarea id="exam-{{ $i }}-intro" name="exams[{{ $i }}][intro]" rows="5">{{ $introValue }}</textarea>
+                            <textarea id="exam-{{ $i }}-intro" name="exams[{{ $i }}][intro]" rows="5" data-rich="1">{{ $introValue }}</textarea>
                             <p class="field-help">Separate paragraphs with a blank line.</p>
                         </div>
                         <div class="field field-wide">
@@ -239,15 +262,15 @@
                 </div>
                 <div class="field field-wide">
                     <label>Paragraphs</label>
-                    <textarea name="exams[__EXAM__][sections][__SECTION__][paragraphs]" rows="4"></textarea>
+                    <textarea name="exams[__EXAM__][sections][__SECTION__][paragraphs]" rows="4" data-rich="1"></textarea>
                 </div>
                 <div class="field field-wide">
                     <label>Bullets (one per line)</label>
-                    <textarea name="exams[__EXAM__][sections][__SECTION__][bullets]" rows="4"></textarea>
+                    <textarea name="exams[__EXAM__][sections][__SECTION__][bullets]" rows="4" data-rich="1"></textarea>
                 </div>
                 <div class="field field-wide">
                     <label>Notes (one per line)</label>
-                    <textarea name="exams[__EXAM__][sections][__SECTION__][notes]" rows="3"></textarea>
+                    <textarea name="exams[__EXAM__][sections][__SECTION__][notes]" rows="3" data-rich="1"></textarea>
                 </div>
                 <div class="field field-wide">
                     <label>Table columns</label>
@@ -283,6 +306,7 @@
                         .replaceAll('__SECTION__', sectionId);
 
                     container.insertAdjacentHTML('beforeend', html);
+                    initRichFields(container);
                     const blocks = container.querySelectorAll('.section-block');
                     const last = blocks[blocks.length - 1];
                     if (last) last.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -327,6 +351,211 @@
                     }
                 });
             });
+
+            /*
+             * Bold / italic editor for prose boxes.
+             *
+             * The saved value stays plain text: the toolbar wraps the selected
+             * text in **bold** or *italic* markers, which the public page turns
+             * into <strong> / <em>. Nothing is stored as HTML, so the website
+             * never has to render untrusted markup.
+             */
+            const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+            function escapeHtml(value) {
+                return String(value).replace(/[&<>"']/g, function (character) {
+                    return HTML_ESCAPES[character];
+                });
+            }
+
+            function formatInline(value) {
+                return escapeHtml(value)
+                    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+            }
+
+            function isWrapped(value, start, end, marker) {
+                const length = marker.length;
+
+                return value.slice(Math.max(0, start - length), start) === marker
+                    && value.slice(end, end + length) === marker;
+            }
+
+            /**
+             * Replace part of the textarea value while keeping the browser's
+             * undo stack, then select the edited text.
+             */
+            function replaceRange(field, rangeStart, rangeEnd, text, selectionStart, selectionEnd) {
+                field.focus();
+                field.setSelectionRange(rangeStart, rangeEnd);
+
+                let inserted = false;
+
+                try {
+                    inserted = document.execCommand('insertText', false, text);
+                } catch (error) {
+                    inserted = false;
+                }
+
+                if (!inserted) {
+                    field.value = field.value.slice(0, rangeStart) + text + field.value.slice(rangeEnd);
+                }
+
+                field.setSelectionRange(selectionStart, selectionEnd);
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+
+            /** Wrap the selection in the marker, or remove it when already wrapped. */
+            function toggleMarker(field, marker) {
+                const start = field.selectionStart;
+                const end = field.selectionEnd;
+                const value = field.value;
+                const length = marker.length;
+                const selected = value.slice(start, end);
+
+                if (isWrapped(value, start, end, marker)) {
+                    replaceRange(field, start - length, end + length, selected, start - length, start - length + selected.length);
+
+                    return;
+                }
+
+                if (start === end) {
+                    // Nothing selected: drop in the marker pair and sit between them.
+                    replaceRange(field, start, end, marker + marker, start + length, start + length);
+
+                    return;
+                }
+
+                replaceRange(
+                    field,
+                    start,
+                    end,
+                    marker + selected + marker,
+                    start + length,
+                    start + length + selected.length,
+                );
+            }
+
+            /** Add the formatting toolbar and live preview to every prose textarea. */
+            function initRichFields(root) {
+                const scope = root || document;
+
+                scope.querySelectorAll('textarea[data-rich]:not([data-rich-ready])').forEach(function (field) {
+                    field.dataset.richReady = '1';
+
+                    const toolbar = document.createElement('div');
+                    toolbar.className = 'rich-toolbar';
+                    toolbar.setAttribute('role', 'toolbar');
+                    toolbar.setAttribute('aria-label', 'Text formatting');
+
+                    const buttons = {
+                        bold: { label: 'B', title: 'Bold (Ctrl+B)', marker: '**', tag: 'strong' },
+                        italic: { label: 'I', title: 'Italic (Ctrl+I)', marker: '*', tag: 'em' },
+                    };
+                    const controls = {};
+
+                    Object.keys(buttons).forEach(function (key) {
+                        const config = buttons[key];
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'rich-btn';
+                        button.dataset.format = key;
+                        button.title = config.title;
+                        button.setAttribute('aria-label', config.title);
+                        button.setAttribute('aria-pressed', 'false');
+
+                        const label = document.createElement(config.tag);
+                        label.textContent = config.label;
+                        button.appendChild(label);
+
+                        button.addEventListener('click', function () {
+                            toggleMarker(field, config.marker);
+                            refreshState();
+                        });
+
+                        controls[key] = button;
+                        toolbar.appendChild(button);
+                    });
+
+                    const hint = document.createElement('span');
+                    hint.className = 'rich-hint';
+                    hint.textContent = 'Select text, then B or I.';
+                    toolbar.appendChild(hint);
+
+                    const previewToggle = document.createElement('button');
+                    previewToggle.type = 'button';
+                    previewToggle.className = 'rich-toggle';
+                    previewToggle.setAttribute('aria-expanded', 'false');
+                    previewToggle.textContent = 'Preview';
+                    toolbar.appendChild(previewToggle);
+
+                    const preview = document.createElement('div');
+                    preview.className = 'rich-preview';
+                    preview.hidden = true;
+
+                    const previewLabel = document.createElement('span');
+                    previewLabel.className = 'rich-preview-label';
+                    previewLabel.textContent = 'Preview (as shown on the website)';
+
+                    const previewBody = document.createElement('div');
+
+                    preview.appendChild(previewLabel);
+                    preview.appendChild(previewBody);
+
+                    function renderPreview() {
+                        previewBody.innerHTML = field.value.trim() === ''
+                            ? '<span class="muted">Nothing to preview yet.</span>'
+                            : formatInline(field.value);
+                    }
+
+                    previewToggle.addEventListener('click', function () {
+                        const show = preview.hidden;
+                        preview.hidden = !show;
+                        previewToggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+                        previewToggle.textContent = show ? 'Hide preview' : 'Preview';
+
+                        if (show) renderPreview();
+                    });
+
+                    field.addEventListener('input', function () {
+                        if (!preview.hidden) renderPreview();
+                    });
+
+                    // Ctrl+B / Ctrl+I, the shortcuts administrators already expect.
+                    field.addEventListener('keydown', function (event) {
+                        if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+
+                        const key = event.key.toLowerCase();
+
+                        if (key !== 'b' && key !== 'i') return;
+
+                        event.preventDefault();
+                        toggleMarker(field, key === 'b' ? buttons.bold.marker : buttons.italic.marker);
+                        refreshState();
+                    });
+
+                    /** Reflect whether the caret/selection sits inside a marker pair. */
+                    function refreshState() {
+                        const start = field.selectionStart;
+                        const end = field.selectionEnd;
+                        const value = field.value;
+                        const bold = isWrapped(value, start, end, buttons.bold.marker);
+                        const italic = !bold && isWrapped(value, start, end, buttons.italic.marker);
+
+                        controls.bold.setAttribute('aria-pressed', bold ? 'true' : 'false');
+                        controls.italic.setAttribute('aria-pressed', italic ? 'true' : 'false');
+                    }
+
+                    ['select', 'keyup', 'mouseup', 'focus'].forEach(function (name) {
+                        field.addEventListener(name, refreshState);
+                    });
+
+                    field.insertAdjacentElement('beforebegin', toolbar);
+                    field.insertAdjacentElement('afterend', preview);
+                });
+            }
+
+            initRichFields(document);
         })();
     </script>
 @endsection

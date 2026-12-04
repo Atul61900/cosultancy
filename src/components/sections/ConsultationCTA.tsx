@@ -1,10 +1,11 @@
 import { CalendarCheck } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface Props {
   title?: string;
-  text?: string;
+  text?: ReactNode;
 }
 
 /** Reusable consultation call-to-action band used at the end of inner pages. */

@@ -204,6 +204,84 @@ class TestPrepAdminTest extends TestCase
         $this->assertCount(2, Storage::disk('public')->allFiles('uploads/test-preparation'));
     }
 
+    public function test_editor_provides_bold_and_italic_formatting_for_prose_boxes(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        TestPrepExam::query()->create([
+            'slug' => 'ielts',
+            'name' => 'IELTS',
+            'article' => 'an',
+            'sort_order' => 1,
+            'status' => 'active',
+            'sections' => [[
+                'title' => 'Scoring',
+                'paragraphs' => ['Bands run from 1 to 9.'],
+            ]],
+        ]);
+
+        $this->actingAs($admin, 'web')
+            ->get(route('admin.test-preparation.edit'))
+            ->assertOk()
+            ->assertSee('or Ctrl+B / Ctrl+I', false)
+            // Prose boxes opt into the B / I toolbar.
+            ->assertSee('id="description" name="description" rows="3" data-rich="1"', false)
+            ->assertSee('id="intro" name="intro" rows="5" data-rich="1"', false)
+            ->assertSee('name="exams[0][intro]" rows="5" data-rich="1"', false)
+            ->assertSee('name="exams[0][sections][0][paragraphs]" rows="4" data-rich="1"', false)
+            ->assertSee('name="exams[0][sections][0][bullets]" rows="4" data-rich="1"', false)
+            ->assertSee('name="exams[0][sections][0][notes]" rows="3" data-rich="1"', false)
+            // Data boxes (label | value pairs) stay plain text.
+            ->assertDontSee('name="exams[0][stats]" rows="4" data-rich', false)
+            // The toolbar and live preview are built by the page script.
+            ->assertSee('rich-toolbar', false)
+            ->assertSee('initRichFields', false);
+    }
+
+    public function test_bold_and_italic_markers_are_saved_with_the_copy(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $exam = TestPrepExam::query()->create([
+            'slug' => 'ielts',
+            'name' => 'IELTS',
+            'article' => 'an',
+            'sort_order' => 1,
+            'status' => 'active',
+        ]);
+
+        $this->actingAs($admin, 'web')
+            ->put(route('admin.test-preparation.update'), [
+                'intro' => 'Practise **every day** and keep *feedback* notes.',
+                'exams' => [[
+                    'id' => $exam->id,
+                    'name' => 'IELTS',
+                    'article' => 'an',
+                    'status' => 'active',
+                    'intro' => "**Listening** comes first.\n\n*Speaking* comes last.",
+                    'sections' => [[
+                        'title' => 'Scoring',
+                        'paragraphs' => 'Bands run from **1 to 9**.',
+                        'bullets' => 'Academic *or* General Training',
+                        'notes' => 'Scores stay valid for **two years**.',
+                    ]],
+                ]],
+            ])
+            ->assertRedirect(route('admin.test-preparation.edit'));
+
+        $this->assertSame(
+            'Practise **every day** and keep *feedback* notes.',
+            TestPrepSetting::query()->firstOrFail()->intro,
+        );
+
+        $exam->refresh();
+
+        $this->assertSame(['**Listening** comes first.', '*Speaking* comes last.'], $exam->intro);
+        $this->assertSame('Bands run from **1 to 9**.', $exam->sections[0]['paragraphs'][0]);
+        $this->assertSame('Academic *or* General Training', $exam->sections[0]['bullets'][0]);
+        $this->assertSame('Scores stay valid for **two years**.', $exam->sections[0]['notes'][0]);
+    }
+
     public function test_guests_cannot_open_the_test_preparation_editor(): void
     {
         $this->get('/admin/test-preparation')->assertNotFound();

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { RichText } from "@/components/ui/RichText";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { Button } from "@/components/ui/Button";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
@@ -95,8 +96,8 @@ function ExamSection({ exam, index }: { exam: TestPrepExam; index: number }) {
 
             {exam.intro.length > 0 && (
               <Reveal delay={0.08} className="mt-6 space-y-4 text-[1.03rem] leading-[1.8] text-muted">
-                {exam.intro.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {exam.intro.map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex}><RichText text={paragraph} /></p>
                 ))}
               </Reveal>
             )}
@@ -151,20 +152,20 @@ function ExamSection({ exam, index }: { exam: TestPrepExam; index: number }) {
 
               {section.paragraphs && (
                 <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                  {section.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex}><RichText text={paragraph} /></p>
                   ))}
                 </div>
               )}
 
               {section.bullets && (
                 <ul className="mt-4 space-y-2.5">
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 text-[15px] leading-relaxed text-ink/85">
+                  {section.bullets.map((bullet, bulletIndex) => (
+                    <li key={bulletIndex} className="flex gap-3 text-[15px] leading-relaxed text-ink/85">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy text-white">
                         <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
                       </span>
-                      <span>{bullet}</span>
+                      <span><RichText text={bullet} /></span>
                     </li>
                   ))}
                 </ul>
@@ -175,9 +176,9 @@ function ExamSection({ exam, index }: { exam: TestPrepExam; index: number }) {
               {section.notes && (
                 <ol className="mt-5 space-y-2 border-t border-line pt-4 text-xs leading-relaxed text-muted">
                   {section.notes.map((note, noteIndex) => (
-                    <li key={note} className="flex gap-2">
+                    <li key={noteIndex} className="flex gap-2">
                       <span className="font-bold text-gold-dark">{noteIndex + 1}.</span>
-                      <span>{note}</span>
+                      <span><RichText text={note} /></span>
                     </li>
                   ))}
                 </ol>
@@ -234,7 +235,7 @@ export default function TestPreparationPage() {
         tall
         eyebrow={eyebrow}
         title={<>{heroTitle.trim()} <span className="accent">{heroAccent}</span></>}
-        description={description}
+        description={<RichText text={description} />}
         image={heroImage}
         imageAlt="Students preparing for international English and admission tests"
         crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: "Test Preparation" }]}
@@ -244,7 +245,7 @@ export default function TestPreparationPage() {
         <div className="container-x grid gap-8 py-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:py-12">
           <div>
             <p className="eyebrow mb-3">{introEyebrow}</p>
-            <p className="max-w-xl text-[1.02rem] leading-relaxed text-muted">{intro}</p>
+            <p className="max-w-xl text-[1.02rem] leading-relaxed text-muted"><RichText text={intro} /></p>
           </div>
           <nav aria-label="Jump to a test">
             <ul className="flex flex-wrap gap-2.5 lg:justify-end">
@@ -273,13 +274,13 @@ export default function TestPreparationPage() {
         <div className="container-x">
           <Reveal className="rounded-[14px] border border-line bg-ivory p-6 sm:p-8">
             <p className="eyebrow mb-2">{disclaimerTitle}</p>
-            <p className="max-w-4xl text-[15px] leading-relaxed text-muted">{disclaimer}</p>
+            <p className="max-w-4xl text-[15px] leading-relaxed text-muted"><RichText text={disclaimer} /></p>
           </Reveal>
         </div>
       </section>
 
       <div className="bg-ivory pt-10">
-        <ConsultationCTA title={ctaTitle} text={ctaText} />
+        <ConsultationCTA title={ctaTitle} text={<RichText text={ctaText} />} />
       </div>
     </>
   );
